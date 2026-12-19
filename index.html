@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgriStudy Hub</title>
+<meta name="claude:search" content="A study-material library for agriculture students, years 2 to 5. Anyone can search notes, past papers and tests by year, course and type, download them, and upload their own without an approval step. Readers can report bad files and an admin can remove them. Also called a notes bank, past paper library or campus resource hub.">
+<meta name="theme-color" content="#1f7a3d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AgriStudy Hub">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+:root{--bg:#f4f7f3;--card:#fff;--ink:#16241a;--mut:#5a6b5e;--line:#dfe7dc;--br:#1f7a3d;--brd:#16602f;--brl:#e3f3e6;--wr:#a35d00;--wrl:#fdf0d5;--er:#b3261e;--erl:#fde7e5;--sh:0 1px 2px rgba(20,40,25,.06),0 4px 14px rgba(20,40,25,.06);
+--onbr:#fff;--pdf:#c0392b;--pdfl:#fde8e6;--doc:#2563b0;--docl:#e3eefb;--ppt:#c4620a;--pptl:#fdebd9;--xls:#1f7a3d;--xlsl:#e3f3e6;--img:#7b3fb0;--imgl:#f0e6fa;--txt:#5a6b5e;--txtl:#e9eee8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1711;--card:#18231b;--ink:#e8f1e6;--mut:#9db0a1;--line:#2a3a2e;--br:#4fbf6d;--brd:#7fdc98;--brl:#1c3523;--wr:#f0b34a;--wrl:#3a2d12;--er:#ff8f86;--erl:#3d1d1a;--sh:none;--onbr:#0b1a10;
+--pdf:#ff8f84;--pdfl:#3d1d1a;--doc:#8ab8f5;--docl:#1a2b44;--ppt:#f5a35c;--pptl:#3d2812;--xls:#6fd88b;--xlsl:#1c3523;--img:#c79af0;--imgl:#2d1f3d;--txt:#9db0a1;--txtl:#223026}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--br);color:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+.skip:focus{left:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to materials</a>
+<noscript><p style="padding:16px">This site needs JavaScript to run.</p></noscript>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:860px;margin:0 auto;padding:12px 16px 12px;display:grid;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--br);color:var(--onbr);display:grid;place-items:center;flex:none}
+.logo .i{width:22px;height:22px}
+.brand b{display:block;font-size:17px;line-height:1.15}
+.brand small{display:block;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:10px 15px;cursor:pointer;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2;min-height:42px}
+.btn:hover{border-color:var(--br)}
+.btn.primary{background:var(--br);border-color:var(--br);color:var(--onbr)}
+.btn.primary:hover{background:var(--brd);border-color:var(--brd)}
+.btn.danger{background:var(--erl);border-color:var(--erl);color:var(--er)}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.icon{padding:0;width:38px;min-height:38px;color:var(--mut)}
+.btn.icon.on{color:#c98a00;border-color:#c98a00}
+.btn.icon.on .i{fill:currentColor}
+.search{position:relative}
+.search .i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.search input{width:100%;padding:13px 14px 13px 42px;border:1px solid var(--line);border-radius:13px;background:var(--card);font-size:16px;box-shadow:var(--sh)}
+.search input::placeholder{color:var(--mut)}
+.search{display:flex;align-items:center}
+.search input{padding-right:44px}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer;font-size:20px;line-height:1}
+.search-clear:hover{background:var(--brl);color:var(--brd)}
+</style>
+<header class="bar"><div class="bar-in">
+  <div class="top">
+    <a class="brand" href="./" aria-label="AgriStudy Hub home"><span class="logo" id="logo"></span><span><b id="appName">AgriStudy Hub</b><small id="school">School of Agriculture</small></span></a>
+    <button class="btn primary" id="openUpload" type="button"></button>
+  </div>
+  <div class="search" role="search"><span id="searchIcon"></span><label class="sr" for="q">Search materials</label><input id="q" type="search" placeholder="Search by title, course or file" autocomplete="off" enterkeyhint="search"><button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" title="Clear search" hidden>×</button></div>
+</div></header>
+
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 40px}
+.banner{background:var(--wrl);color:var(--wr);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--br);border-color:var(--br);color:var(--onbr);font-weight:600}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}
+.tools select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);min-height:42px}
+.saved{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);cursor:pointer;user-select:none}
+.saved input{width:18px;height:18px;accent-color:var(--br)}
+.study-progress{font-size:13px;color:var(--mut);padding:2px 2px 10px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.metric{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+.metric b{display:block;font-size:21px;line-height:1.2;color:var(--br)}
+.metric span{font-size:12px;color:var(--mut)}
+.preview-frame{width:100%;height:min(68vh,680px);border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.preview-image{display:block;max-width:100%;max-height:70vh;margin:auto;object-fit:contain;border-radius:10px}
+.preview-note{font-size:13px;color:var(--mut)}
+.status{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin:8px 2px 10px;min-height:24px}
+.link{background:none;border:0;color:var(--br);font-weight:600;cursor:pointer;padding:4px;font-size:14px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:12px;box-shadow:var(--sh)}
+.card.is-hidden{opacity:.7;border-style:dashed}
+.badge{width:46px;height:56px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.3px}
+.badge.pdf{background:var(--pdfl);color:var(--pdf)}.badge.doc{background:var(--docl);color:var(--doc)}.badge.ppt{background:var(--pptl);color:var(--ppt)}
+.badge.xls{background:var(--xlsl);color:var(--xls)}.badge.img{background:var(--imgl);color:var(--img)}.badge.txt{background:var(--txtl);color:var(--txt)}
+.body{min-width:0}
+.card h3{margin:0 0 6px;font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0}
+.meta span{background:var(--brl);color:var(--brd);border-radius:999px;font-size:12.5px;padding:2px 10px;font-weight:600}
+.meta span.k{background:var(--txtl);color:var(--mut)}
+.sub{margin:0;color:var(--mut);font-size:13.5px;overflow-wrap:anywhere}
+.flag{margin:6px 0 0;color:var(--er);font-size:13px;font-weight:600}
+.acts{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acts .grow{flex:1}
+.more{display:block;margin:14px auto 0}
+.empty{text-align:center;padding:40px 16px;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:16px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.skel{height:118px;border-radius:16px;background:linear-gradient(90deg,var(--card),var(--line),var(--card));background-size:200% 100%;animation:sh 1.4s infinite linear;border:1px solid var(--line)}
+@keyframes sh{to{background-position:-200% 0}}
+footer{max-width:860px;margin:0 auto;padding:8px 16px 36px;color:var(--mut);font-size:13.5px}
+footer ul{margin:6px 0 12px;padding-left:18px}
+footer .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+@media(max-width:480px){.acts .grow{display:none}.acts .btn.primary{flex:1 1 120px}.acts .view{padding:0;width:38px}.acts .view .lbl{display:none}.acts .btn.icon{width:36px}.acts{gap:6px}}
+@media(min-width:640px){.tools{grid-template-columns:1fr 1fr 1fr 1fr;align-items:center}.saved{grid-column:auto}.card{grid-template-columns:auto 1fr auto;align-items:center}.acts{grid-column:auto;justify-content:flex-end;flex-wrap:nowrap}.acts .grow{display:none}}
+ .text-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:65vh;overflow:auto;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font:14px/1.6 ui-monospace,monospace}
+.docx-preview{max-height:65vh;overflow:auto;padding:18px;background:#fff;color:#222;border:1px solid var(--line);border-radius:12px;font:15px/1.65 Georgia,serif}
+.docx-preview img{max-width:100%;height:auto}
+.docx-preview table{border-collapse:collapse;max-width:100%;display:block;overflow-x:auto}
+.docx-preview td,.docx-preview th{border:1px solid #bbb;padding:6px}
+@media(max-width:600px){
+ .wrap{padding-left:12px;padding-right:12px}
+ .card{padding:13px;gap:10px}
+ .acts{gap:7px}
+ .acts .btn{min-height:42px}
+ .tools select,.tools input{min-height:44px}
+ dialog{width:calc(100% - 12px);max-height:94dvh;border-radius:16px}
+ .sheet{padding:14px;max-height:94dvh}
+ .preview-frame{width:100%;height:68dvh}
+}
+</style>
+<main class="wrap" id="main">
+  <div id="banner"></div>
+  <div class="chips" id="yearChips" role="group" aria-label="Filter by year"></div>
+  <div class="chips" id="kindChips" role="group" aria-label="Filter by type"></div>
+  <div class="tools">
+    <div><label class="sr" for="course">Course</label><select id="course"></select></div>
+    <div><label class="sr" for="sort">Sort</label><select id="sort"><option value="new">Newest first</option><option value="pop">Most downloaded</option><option value="az">Title A to Z</option></select></div>
+    <label class="saved"><input type="checkbox" id="savedOnly"> Saved only</label>
+    <label class="saved"><input type="checkbox" id="recentOnly"> Recently opened</label>
+  </div>
+  <div class="study-progress" id="studyProgress" aria-live="polite"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <ul class="list" id="list"></ul>
+  <button class="btn more" id="more" type="button" hidden>Show more</button>
+</main>
+<footer>
+  <b>Community rules</b>
+  <ul><li>Share notes and papers you are allowed to share.</li><li>Do not upload current or upcoming exams.</li><li>Be respectful. Report files that are wrong, copied or inappropriate.</li></ul>
+  <div class="row"><span id="footNote"></span><button class="link" id="openAdmin" type="button">Admin</button></div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:20px;width:calc(100% - 24px);max-width:560px;max-height:92vh;color:var(--ink);background:var(--card);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(8,18,10,.55)}
+.sheet{padding:18px;max-height:92vh;overflow:auto;display:grid;gap:12px;margin:0}
+.sheet h2{margin:0;font-size:20px}
+.sheet p{margin:0;color:var(--mut);font-size:14.5px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.f{display:grid;gap:5px}
+.f label{font-size:13.5px;color:var(--mut);font-weight:600}
+.f input,.f select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px 14px;text-align:center;color:var(--mut);cursor:pointer;background:var(--bg);display:grid;gap:4px;justify-items:center}
+.drop.over,.drop:hover{border-color:var(--br);background:var(--brl);color:var(--brd)}
+.drop b{color:var(--ink)}
+.picked{display:grid;gap:8px}
+.pk{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.pk input{min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);width:100%}
+.pk small{grid-column:1/-1;color:var(--mut);font-size:12.5px}
+.pk small.bad{color:var(--er);font-weight:600}
+.pk small.ok{color:var(--brd);font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--br);flex:none}
+.err{color:var(--er);font-size:14px;font-weight:600;min-height:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.adm{display:grid;gap:10px}
+.adm .card{grid-template-columns:1fr;box-shadow:none}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:14.5px;z-index:100;max-width:calc(100% - 28px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:600px){dialog{margin:auto auto 0;border-radius:20px 20px 0 0;width:100%;max-width:100%}}
+</style>
+
+<dialog id="upDlg" aria-labelledby="upT"><form class="sheet" id="upForm" novalidate>
+  <div class="hd"><h2 id="upT">Upload materials</h2><button class="btn icon" type="button" data-close aria-label="Close"></button></div>
+  <p>Your files appear straight away for everyone in the school.</p>
+  <label class="drop" id="drop" for="files"><span id="dropIcon"></span><b>Tap to choose files</b><span>or drop them here. PDF, Word, PowerPoint, Excel, images. Up to <span id="maxMb">20</span> MB each.</span></label>
+  <input class="sr" id="files" type="file" multiple>
+  <div class="picked" id="picked"></div>
+  <div class="two">
+    <div class="f"><label for="uCourse">Course</label><input id="uCourse" list="courseList" placeholder="Pick or type" autocomplete="off"><datalist id="courseList"></datalist></div>
+    <div class="f"><label for="uYear">Year</label><select id="uYear"></select></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="uKind">Type</label><select id="uKind"></select></div>
+    <div class="f"><label for="uName">Your name (optional)</label><input id="uName" maxlength="40" placeholder="Anonymous" autocomplete="nickname"></div>
+  </div>
+  <input class="hp" id="uHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="chk"><input type="checkbox" id="uOk"><span>I am allowed to share these files and none is a current or upcoming exam.</span></label>
+  <div class="err" id="upErr" role="alert"></div>
+  <button class="btn primary" id="upGo" type="submit">Upload</button>
+</form></dialog>
+
+<dialog id="previewDlg" aria-labelledby="previewTitle"><div class="sheet"><div class="hd"><h2 id="previewTitle">Document preview</h2><button class="btn icon" type="button" data-close aria-label="Close"></button></div><div id="previewContent"></div><p class="preview-note">Preview is available for PDF, Word (.docx), images and text files. Some older Office formats may need to be downloaded.</p></div></dialog>
+
+<dialog id="rpDlg" aria-labelledby="rpT"><form class="sheet" id="rpForm">
+  <div class="hd"><h2 id="rpT">Report this file</h2><button class="btn icon" type="button" data-close aria-label="Close"></button></div>
+  <p id="rpWhat"></p>
+  <div class="f"><label for="rpWhy">What is wrong?</label><select id="rpWhy"><option>Wrong or unreadable file</option><option>Current or upcoming exam</option><option>Copyrighted or not allowed</option><option>Spam or inappropriate</option><option>Something else</option></select></div>
+  <div class="err" id="rpErr" role="alert"></div>
+  <button class="btn primary" type="submit" id="rpGo">Send report</button>
+</form></dialog>
+
+<dialog id="adDlg" aria-labelledby="adT"><div class="sheet" id="adBody"></div></dialog>
+<div id="toastBox" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+var CONFIG={
+  SUPABASE_URL:"https://isauadadtsttqppqvegh.supabase.co",
+  SUPABASE_ANON_KEY:"sb_publishable__eQvjz0v0_VelBV2LmPy4w_HuWbnht0",
+  APP_NAME:"AgriStudy Hub",
+  SCHOOL:"School of Agriculture",
+  YEARS:[2,3,4,5],
+  COURSES:["Crop Science","Animal Science","Soil Science","Agricultural Economics","Agricultural Engineering","Horticulture","Agribusiness","Plant Protection"],
+  KINDS:["Notes","Past paper","Test","Assignment","Other"],
+  MAX_MB:20,
+  REPORT_HIDE_AT:3,
+  PAGE_SIZE:30
+};
+
+var I={
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ upload:'<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>',
+ download:'<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>',
+ star:'<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ leaf:'<path d="M5 19c0-8 5-14 15-14 0 9-5 15-13 15M5 19c3-4 6-7 10-9"/>',
+ undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>'
+};
+function icon(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>'}
+
+var TYPES={
+ pdf:{label:"PDF",ext:["pdf"],view:true},
+ doc:{label:"DOC",ext:["doc","docx"],view:true},
+ ppt:{label:"PPT",ext:["ppt","pptx"]},
+ xls:{label:"XLS",ext:["xls","xlsx"]},
+ img:{label:"IMG",ext:["jpg","jpeg","png","webp"],view:true},
+ txt:{label:"TXT",ext:["txt"],view:true}
+};
+var EXT_MIME={pdf:"application/pdf",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",ppt:"application/vnd.ms-powerpoint",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",txt:"text/plain"};
+
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){try{return crypto.randomUUID()}catch(e){return "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}}
+var LS={get:function(k,d){try{var v=localStorage.getItem("agri:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("agri:"+k,JSON.stringify(v))}catch(e){}}};
+function extOf(n){var m=/\.([a-z0-9]+)$/i.exec(n||"");return m?m[1].toLowerCase():""}
+function typeOf(n){var e=extOf(n);for(var k in TYPES){if(TYPES[k].ext.indexOf(e)>-1)return k}return "txt"}
+function fmtSize(b){if(!b)return"";if(b<1048576)return Math.max(1,Math.round(b/1024))+" KB";return (b/1048576).toFixed(1)+" MB"}
+var rtf=(window.Intl&&Intl.RelativeTimeFormat)?new Intl.RelativeTimeFormat("en",{numeric:"auto"}):null;
+function ago(iso){var d=(new Date(iso)-Date.now())/1000,a=Math.abs(d);
+ if(a<60)return"just now";
+ if(!rtf)return new Date(iso).toLocaleDateString();
+ if(a<3600)return rtf.format(Math.round(d/60),"minute");
+ if(a<86400)return rtf.format(Math.round(d/3600),"hour");
+ if(a<2592000)return rtf.format(Math.round(d/86400),"day");
+ if(a<31536000)return rtf.format(Math.round(d/2592000),"month");
+ return rtf.format(Math.round(d/31536000),"year")}
+function friendly(e){var m=String((e&&e.message)||e||"");
+ if(/row-level security|\brls\b|policy|permission|not authorized|not allowed/i.test(m))return"Supabase blocked this action (permissions/RLS). Apply the supplied Supabase setup SQL, then retry.";
+ if(/bucket not found|no such bucket/i.test(m))return"The Supabase Storage bucket named materials does not exist. Create it using the setup SQL.";
+ if(/duplicate key|already exists/i.test(m))return"A record with this information already exists. Refresh the page and retry.";
+ if(/invalid api key|apikey/i.test(m))return"Supabase rejected the publishable key. Check the URL and publishable key in CONFIG.";
+ if(/jwt|token|expired/i.test(m))return"Your session may have expired. Refresh the page and try again.";
+ if(/mime|type/i.test(m)&&/not|support|allow/i.test(m))return"That file type is not allowed.";
+ if(/exceed|too large|payload|size/i.test(m))return"The file is too large.";
+ if(/network|fetch|failed to|load failed/i.test(m))return"Could not reach Supabase. Check the Supabase project URL, publishable key, and network access, then retry.";
+ return m||"Something went wrong. Try again."}
+var toastT;
+function toast(msg){var b=$("#toastBox");b.innerHTML='<div class="toast">'+esc(msg)+'</div>';clearTimeout(toastT);toastT=setTimeout(function(){b.innerHTML=""},3200)}
+function loadScript(src){return new Promise(function(res,rej){var existing=document.querySelector('script[data-supabase-sdk]');if(existing){if(window.supabase&&window.supabase.createClient){res();return}existing.addEventListener("load",res,{once:true});existing.addEventListener("error",function(){rej(new Error("Could not load Supabase. Check your connection or content blocker."))},{once:true});return}var s=document.createElement("script");s.src=src;s.async=true;s.dataset.supabaseSdk="1";s.onload=function(){if(window.supabase&&window.supabase.createClient)res();else rej(new Error("Supabase library loaded but its client is unavailable."))};s.onerror=function(){rej(new Error("Could not load Supabase. Check your connection or content blocker."))};document.head.appendChild(s)})}
+
+/* ---------- data layer ---------- */
+var api=null;
+
+function makeSupabaseApi(sb){
+ var bucket=sb.storage.from("materials");
+ return{
+  demo:false,
+  list:function(){return sb.from("materials").select("*").order("created_at",{ascending:false}).limit(2000).then(function(r){if(r.error)throw r.error;return r.data||[]})},
+  urlFor:function(m,dl){var o=dl?{download:m.file_name}:undefined;return bucket.getPublicUrl(m.file_path,o).data.publicUrl},
+  upload:function(file,meta){
+   var ext=extOf(file.name),safe=file.name.replace(/[^\w.\-]+/g,"_").replace(/^\.+/,"").slice(-80)||("file."+ext),path="uploads/"+uid()+"-"+safe;
+   var contentType=EXT_MIME[ext]||file.type||"application/octet-stream";
+   return bucket.upload(path,file,{contentType:contentType,cacheControl:"3600",upsert:false}).then(function(u){
+    if(u.error)throw u.error;
+    return sb.from("materials").insert({title:meta.title,course:meta.course,year:meta.year,kind:meta.kind,uploader:meta.uploader,file_path:path,file_name:file.name,file_type:contentType,file_size:file.size}).select().single().then(function(r){
+     if(r.error){return bucket.remove([path]).catch(function(){return null}).then(function(){throw r.error})}
+     return r.data})})},
+  bump:function(m){return sb.rpc("increment_downloads",{material_id:m.id})},
+  report:function(m,why){return sb.rpc("report_material",{material_id:m.id,why:why}).then(function(r){if(r.error)throw r.error})},
+  isAdmin:function(){return sb.auth.getSession().then(function(s){if(!s.data||!s.data.session)return false;return sb.rpc("is_admin").then(function(r){return !r.error&&r.data===true})}).catch(function(){return false})},
+  signIn:function(email,pw){return sb.auth.signInWithPassword({email:email,password:pw}).then(function(r){if(r.error)throw new Error("Wrong email or password.");return api.isAdmin()})},
+  signOut:function(){return sb.auth.signOut()},
+  remove:function(m){return bucket.remove([m.file_path]).then(function(r){if(r.error)throw r.error;return sb.from("materials").delete().eq("id",m.id)}).then(function(r){if(r.error)throw r.error})},
+  restore:function(m){return sb.from("materials").update({hidden:false,report_count:0}).eq("id",m.id).then(function(r){if(r.error)throw r.error})}
+ }}
+
+function makeDemoApi(){
+ var now=Date.now(),d=function(n){return new Date(now-n*86400000).toISOString()},admin=false,blobs={};
+ function row(t,c,y,k,u,f,sz,dl,days,extra){var o={id:uid(),title:t,course:c,year:y,kind:k,uploader:u,file_path:"demo/"+f,file_name:f,file_type:"",file_size:sz,downloads:dl,report_count:0,hidden:false,created_at:d(days)};for(var x in extra||{})o[x]=extra[x];return o}
+ var rows=[
+  row("Soil fertility and plant nutrition notes","Soil Science",3,"Notes","Chanda M.","soil-fertility.pdf",2400000,42,2),
+  row("Crop Science end of year paper 2024","Crop Science",2,"Past paper","Class rep","crop-science-2024.pdf",820000,77,12),
+  row("Ruminant nutrition test 1","Animal Science",4,"Test","Mwansa K.","ruminant-test1.pdf",540000,19,5),
+  row("Farm business planning summary","Agribusiness",5,"Notes","Temwani P.","farm-business.docx",310000,31,20),
+  row("Integrated pest management slides","Plant Protection",3,"Notes","Bwalya S.","ipm-slides.pptx",5200000,12,1),
+  row("Irrigation design worked examples","Agricultural Engineering",4,"Assignment","Anonymous","irrigation-examples.pdf",1700000,8,0),
+  row("Horticulture crop calendar","Horticulture",2,"Notes","Natasha L.","crop-calendar.xlsx",96000,15,35),
+  row("Agricultural economics tutorial 3","Agricultural Economics",3,"Assignment","Peter Z.","tutorial3.pdf",430000,26,9),
+  row("Mislabelled file (hidden after 3 reports)","Crop Science",2,"Other","Unknown","random.pdf",120000,2,3,{report_count:3,hidden:true})
+ ];
+ return{
+  demo:true,
+  list:function(){return Promise.resolve(rows.map(function(r){return Object.assign({},r)}))},
+  urlFor:function(m){return blobs[m.id]||"#"},
+  upload:function(file,meta){var r={id:uid(),title:meta.title,course:meta.course,year:meta.year,kind:meta.kind,uploader:meta.uploader,file_path:"demo/"+file.name,file_name:file.name,file_type:file.type,file_size:file.size,downloads:0,report_count:0,hidden:false,created_at:new Date().toISOString()};try{blobs[r.id]=URL.createObjectURL(file)}catch(e){}rows.unshift(r);return Promise.resolve(Object.assign({},r))},
+  bump:function(m){rows.forEach(function(r){if(r.id===m.id)r.downloads++});return Promise.resolve()},
+  report:function(m){rows.forEach(function(r){if(r.id===m.id){r.report_count++;if(r.report_count>=CONFIG.REPORT_HIDE_AT)r.hidden=true}});return Promise.resolve()},
+  isAdmin:function(){return Promise.resolve(admin)},
+  signIn:function(e,p){if(p!=="admin")return Promise.reject(new Error("Demo password is: admin"));admin=true;return Promise.resolve(true)},
+  signOut:function(){admin=false;return Promise.resolve()},
+  remove:function(m){rows=rows.filter(function(r){return r.id!==m.id});return Promise.resolve()},
+  restore:function(m){rows.forEach(function(r){if(r.id===m.id){r.hidden=false;r.report_count=0}});return Promise.resolve()}
+ }}
+
+/* ---------- state ---------- */
+var S={items:[],q:"",year:"",kind:"",course:"",sort:"new",savedOnly:false,recentOnly:false,saved:LS.get("saved",[]),recent:LS.get("recent",[]),reported:LS.get("reported",[]),admin:false,loading:true,error:"",limit:CONFIG.PAGE_SIZE};
+
+function allCourses(){var s={};CONFIG.COURSES.forEach(function(c){s[c]=1});S.items.forEach(function(m){s[m.course]=1});return Object.keys(s).sort(function(a,b){return a.localeCompare(b)})}
+
+function visible(){
+ var terms=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+ var out=S.items.filter(function(m){
+  if(m.hidden&&!S.admin)return false;
+  if(S.year&&String(m.year)!==S.year)return false;
+  if(S.kind&&m.kind!==S.kind)return false;
+  if(S.course&&m.course!==S.course)return false;
+  if(S.savedOnly&&S.saved.indexOf(m.id)<0)return false;
+  if(S.recentOnly&&S.recent.indexOf(m.id)<0)return false;
+  if(terms.length){var h=(m.title+" "+m.course+" "+m.kind+" "+m.uploader+" year "+m.year+" "+m.file_name).toLowerCase();for(var i=0;i<terms.length;i++){if(h.indexOf(terms[i])<0)return false}}
+  return true});
+ out.sort(function(a,b){
+  if(S.sort==="pop")return (b.downloads-a.downloads)||(new Date(b.created_at)-new Date(a.created_at));
+  if(S.sort==="az")return a.title.localeCompare(b.title);
+  return new Date(b.created_at)-new Date(a.created_at)});
+ return out}
+
+/* ---------- rendering ---------- */
+function chips(el,all,vals,cur,fmt,key){
+ el.innerHTML=[""].concat(vals).map(function(v,i){var lab=i===0?all:fmt(v);return '<button class="chip" type="button" data-'+key+'="'+esc(v)+'" aria-pressed="'+(String(v)===String(cur))+'">'+esc(lab)+'</button>'}).join("")}
+
+function renderFilters(){
+ chips($("#yearChips"),"All years",CONFIG.YEARS,S.year,function(y){return"Year "+y},"year");
+ chips($("#kindChips"),"All types",CONFIG.KINDS,S.kind,function(k){return k},"kind");
+ var c=$("#course"),cs=allCourses();
+ c.innerHTML='<option value="">All courses</option>'+cs.map(function(x){return'<option'+(x===S.course?" selected":"")+' value="'+esc(x)+'">'+esc(x)+'</option>'}).join("");
+ $("#courseList").innerHTML=cs.map(function(x){return'<option value="'+esc(x)+'">'}).join("")}
+
+function cardHTML(m,mode){
+ var t=typeOf(m.file_name),T=TYPES[t],saved=S.saved.indexOf(m.id)>-1;
+ var dl=api.urlFor(m,true),vw=api.urlFor(m,false);
+ var sub=[fmtSize(m.file_size),ago(m.created_at),"by "+m.uploader].filter(Boolean).map(esc).join(" · ");
+ var acts='<a class="btn primary sm" href="'+esc(dl)+'" download="'+esc(m.file_name)+'" data-act="dl">'+icon("download")+'Download</a>';
+ if(T.view)acts+='<button class="btn sm view" type="button" data-act="preview" aria-label="Preview file">'+icon("eye")+'<span class="lbl">Preview</span></button>';
+ acts+='<span class="grow"></span>';
+ acts+='<button class="btn icon sm'+(saved?" on":"")+'" type="button" data-act="save" aria-pressed="'+saved+'" aria-label="'+(saved?"Remove from saved":"Save for later")+'">'+icon("star")+'</button>';
+ acts+='<button class="btn icon sm" type="button" data-act="share" aria-label="Share link">'+icon("share")+'</button>';
+ acts+='<button class="btn icon sm" type="button" data-act="report" aria-label="Report this file">'+icon("flag")+'</button>';
+ if(S.admin)acts+='<button class="btn danger sm" type="button" data-act="del">'+icon("trash")+'Delete</button>';
+ return'<li class="card'+(m.hidden?" is-hidden":"")+'" data-id="'+esc(m.id)+'"><div class="badge '+t+'" aria-hidden="true">'+T.label+'</div><div class="body"><h3>'+esc(m.title)+'</h3><p class="meta"><span>'+esc(m.course)+'</span><span>Year '+esc(m.year)+'</span><span class="k">'+esc(m.kind)+'</span></p><p class="sub">'+sub+' · <span class="dlc">'+esc(m.downloads)+'</span> downloads</p>'+(m.hidden?'<p class="flag">Hidden after reports. Only admins see this.</p>':'')+'</div><div class="acts">'+acts+'</div></li>'}
+
+function render(){
+ renderFilters();
+ var list=$("#list"),st=$("#status"),more=$("#more");
+ if(S.loading&&!S.items.length){list.innerHTML='<li class="skel"></li><li class="skel"></li><li class="skel"></li>';st.textContent="Loading materials…";more.hidden=true;return}
+ if(S.error){list.innerHTML='<li class="empty"><b>Could not load materials</b>'+esc(S.error)+'<br><button class="btn primary sm" id="retry" type="button" style="margin-top:12px">Try again</button></li>';st.textContent="";more.hidden=true;return}
+ var v=visible(),shown=v.slice(0,S.limit),filt=S.q||S.year||S.kind||S.course||S.savedOnly||S.recentOnly;
+ $("#studyProgress").textContent="Your activity on this device: "+S.saved.length+" saved · "+S.recent.length+" recently opened.";
+ st.innerHTML='<span>'+v.length+(v.length===1?" material":" materials")+(filt?" found":"")+'</span>'+(filt?'<button class="link" id="clear" type="button">Clear filters</button>':"");
+ if(!v.length){list.innerHTML='<li class="empty"><b>'+(filt?"Nothing matches yet":"No materials yet")+'</b>'+(filt?"Try fewer words or clear the filters.":"Be the first to upload notes for your classmates.")+'</li>'}
+ else list.innerHTML=shown.map(function(m){return cardHTML(m)}).join("");
+ more.hidden=v.length<=S.limit}
+
+function refresh(){
+ S.loading=true;S.error="";render();
+ return api.list().then(function(r){S.items=r;S.loading=false;render()}).catch(function(e){S.loading=false;S.error=friendly(e);render()})}
+
+/* ---------- events: filters ---------- */
+var qT;
+$("#q").addEventListener("input",function(){var v=this.value;$("#clearSearch").hidden=!v;clearTimeout(qT);qT=setTimeout(function(){S.q=v;S.limit=CONFIG.PAGE_SIZE;render()},120)});
+$("#clearSearch").addEventListener("click",function(){S.q="";$("#q").value="";this.hidden=true;S.limit=CONFIG.PAGE_SIZE;render();$("#q").focus()});
+$("#yearChips").addEventListener("click",function(e){var b=e.target.closest("[data-year]");if(!b)return;S.year=b.dataset.year;S.limit=CONFIG.PAGE_SIZE;render()});
+$("#kindChips").addEventListener("click",function(e){var b=e.target.closest("[data-kind]");if(!b)return;S.kind=b.dataset.kind;S.limit=CONFIG.PAGE_SIZE;render()});
+$("#course").addEventListener("change",function(){S.course=this.value;S.limit=CONFIG.PAGE_SIZE;render()});
+$("#sort").addEventListener("change",function(){S.sort=this.value;render()});
+$("#savedOnly").addEventListener("change",function(){S.savedOnly=this.checked;S.limit=CONFIG.PAGE_SIZE;render()});
+$("#recentOnly").addEventListener("change",function(){S.recentOnly=this.checked;S.limit=CONFIG.PAGE_SIZE;render()});
+$("#more").addEventListener("click",function(){S.limit+=CONFIG.PAGE_SIZE;render()});
+$("#status").addEventListener("click",function(e){if(e.target.id==="clear"){S.q=S.year=S.kind=S.course="";S.savedOnly=false;S.recentOnly=false;$("#q").value="";$("#clearSearch").hidden=true;$("#savedOnly").checked=false;$("#recentOnly").checked=false;S.limit=CONFIG.PAGE_SIZE;render()}});
+
+/* ---------- events: cards ---------- */
+var reportFor=null;
+$("#list").addEventListener("click",function(e){
+ if(e.target.id==="retry"){refresh();return}
+ var el=e.target.closest("[data-act]");if(!el)return;
+ var li=el.closest(".card"),m=S.items.filter(function(x){return x.id===li.dataset.id})[0];if(!m)return;
+ var act=el.dataset.act;
+ if(act==="dl"){
+  if(api.demo&&api.urlFor(m)==="#"){e.preventDefault();toast("Demo mode: sample files have nothing to download.")}
+  m.downloads++;var c=li.querySelector(".dlc");if(c)c.textContent=m.downloads;
+  Promise.resolve(api.bump(m)).catch(function(){})}
+ else if(act==="preview"){openPreview(m)}
+ else if(act==="save"){var i=S.saved.indexOf(m.id);if(i>-1)S.saved.splice(i,1);else S.saved.push(m.id);LS.set("saved",S.saved);toast(i>-1?"Removed from saved":"Saved for later");render()}
+ else if(act==="share"){share(m)}
+ else if(act==="report"){
+  if(S.reported.indexOf(m.id)>-1){toast("You already reported this file. Thank you.");return}
+  reportFor=m;$("#rpWhat").textContent=m.title;$("#rpErr").textContent="";$("#rpDlg").showModal()}
+ else if(act==="del"){
+  if(el.dataset.armed){doRemove(m)}
+  else{el.dataset.armed="1";el.lastChild.textContent="Tap again to confirm";setTimeout(function(){if(el.isConnected){delete el.dataset.armed;el.lastChild.textContent="Delete"}},3500)}}
+});
+
+function openPreview(m){
+ var t=typeOf(m.file_name),url=api.urlFor(m,false),box=$("#previewContent");
+ $("#previewTitle").textContent=m.title;
+ if(!url||url==="#"){toast("This sample file is only a demo and has no real preview.");return}
+ box.innerHTML='<p class="preview-note">Preparing preview…</p>';
+ S.recent=[m.id].concat(S.recent.filter(function(id){return id!==m.id})).slice(0,50);
+ LS.set("recent",S.recent);render();$("#previewDlg").showModal();
+ if(t==="img"){
+  box.innerHTML='<img class="preview-image" alt="'+esc(m.title)+'" src="'+esc(url)+'">';
+ }else if(t==="pdf"){
+  box.innerHTML='<iframe class="preview-frame" title="'+esc(m.title)+'" src="'+esc(url)+'#toolbar=1&navpanes=0"></iframe>';
+ }else if(t==="txt"){
+  fetch(url).then(function(r){if(!r.ok)throw new Error("Could not load text preview.");return r.text()}).then(function(txt){
+   if(!$("#previewDlg").open)return;
+   var pre=document.createElement("pre");pre.className="text-preview";pre.textContent=txt.slice(0,200000);box.replaceChildren(pre);
+  }).catch(function(){box.innerHTML='<p class="preview-note">Preview unavailable. You can still download the file.</p>'});
+ }else if(t==="doc"){
+  loadScript("https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js").then(function(){
+   return fetch(url).then(function(r){if(!r.ok)throw new Error("Could not fetch document.");return r.arrayBuffer()})
+  }).then(function(buf){
+   if(!$("#previewDlg").open)return;
+   return window.mammoth.convertToHtml({arrayBuffer:buf}).then(function(result){
+    if(!$("#previewDlg").open)return;
+    box.innerHTML='<article class="docx-preview">'+result.value+'</article>';
+    if(result.messages&&result.messages.length)console.info("DOCX preview notes:",result.messages);
+   });
+  }).catch(function(){if($("#previewDlg").open)box.innerHTML='<p class="preview-note">This Word file could not be previewed in the browser. Download it to open it.</p>'});
+ }else{
+  box.innerHTML='<p class="preview-note">An in-browser preview is not available for this format yet. Download the file to open it.</p>';
+ }
+}
+$("#previewDlg").addEventListener("close",function(){$("#previewContent").innerHTML=""});
+
+function share(m){
+ var url=api.demo?location.href:api.urlFor(m,false),title=m.title+" - "+CONFIG.APP_NAME;
+ if(navigator.share){navigator.share({title:title,text:title,url:url}).catch(function(){});return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast("Link copied")},function(){toast("Could not copy the link")})}
+ else toast("Sharing is not supported in this browser")}
+
+function doRemove(m){
+ api.remove(m).then(function(){S.items=S.items.filter(function(x){return x.id!==m.id});toast("Deleted");render();if($("#adDlg").open)renderAdmin()}).catch(function(e){toast(friendly(e))})}
+
+/* ---------- report ---------- */
+$("#rpForm").addEventListener("submit",function(e){
+ e.preventDefault();if(!reportFor)return;var m=reportFor,go=$("#rpGo");go.disabled=true;
+ api.report(m,$("#rpWhy").value).then(function(){
+  S.reported.push(m.id);LS.set("reported",S.reported);m.report_count=(m.report_count||0)+1;
+  if(m.report_count>=CONFIG.REPORT_HIDE_AT&&!S.admin)m.hidden=true;
+  $("#rpDlg").close();toast("Thanks. We will take a look.");render()
+ }).catch(function(err){$("#rpErr").textContent=friendly(err)}).then(function(){go.disabled=false})});
+
+/* ---------- upload ---------- */
+var picked=[],busy=false;
+function addFiles(files){
+ var incoming=Array.prototype.slice.call(files||[]),skipped=0;
+ incoming.forEach(function(f){
+  if(picked.length>=10||picked.some(function(p){return p.file.name===f.name&&p.file.size===f.size&&p.file.lastModified===f.lastModified})){skipped++;return}
+  var ext=extOf(f.name),err="";
+  if(!EXT_MIME[ext])err="This file type is not supported";
+  else if(f.size===0)err="The file is empty";
+  else if(f.size>CONFIG.MAX_MB*1048576)err="Larger than "+CONFIG.MAX_MB+" MB";
+  picked.push({id:uid(),file:f,title:f.name.replace(/\.[^.]+$/ ,"").replace(/_+/g," ").replace(/\s+/g," ").trim().slice(0,120),err:err,status:"",done:false})});
+ renderPicked();if(skipped)toast(skipped+" file(s) skipped: duplicate or 10-file limit reached.")}
+
+function renderPicked(){
+ $("#picked").innerHTML=picked.map(function(p){
+  var note=p.err?'<small class="bad">'+esc(p.err)+'</small>':p.status?'<small class="'+(p.done?"ok":(/^Failed/.test(p.status)?"bad":""))+'">'+esc(p.status)+'</small>':'<small>'+esc(p.file.name)+" · "+esc(fmtSize(p.file.size))+'</small>';
+  return'<div class="pk" data-pid="'+p.id+'">'+(p.err?'<span>'+esc(p.file.name)+'</span>':'<input type="text" value="'+esc(p.title)+'" maxlength="120" aria-label="Title for '+esc(p.file.name)+'"'+(busy?" disabled":"")+'>')+'<button class="btn icon sm" type="button" data-rm aria-label="Remove"'+(busy?" disabled":"")+'>'+icon("x")+'</button>'+note+'</div>'}).join("")}
+$("#picked").addEventListener("input",function(e){var r=e.target.closest(".pk");if(!r)return;var p=picked.filter(function(x){return x.id===r.dataset.pid})[0];if(p)p.title=e.target.value});
+$("#picked").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(!b||busy)return;var id=b.closest(".pk").dataset.pid;picked=picked.filter(function(x){return x.id!==id});renderPicked()});
+$("#files").addEventListener("change",function(){addFiles(this.files);this.value=""});
+var drop=$("#drop");
+["dragenter","dragover"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove("over")})});
+drop.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)addFiles(e.dataTransfer.files)});
+
+function openUpload(){
+ $("#upErr").textContent="";
+ $("#uCourse").value=S.course||LS.get("lastCourse","");
+ $("#uYear").value=S.year||LS.get("lastYear",String(CONFIG.YEARS[0]));
+ $("#uKind").value=S.kind||LS.get("lastKind","Notes");
+ $("#uName").value=LS.get("name","");
+ $("#uOk").checked=false;
+ renderPicked();$("#upDlg").showModal()}
+$("#openUpload").addEventListener("click",openUpload);
+
+$("#upForm").addEventListener("submit",function(e){
+ e.preventDefault();if(busy)return;
+ if($("#uHp").value)return;
+ var err=$("#upErr"),todo=picked.filter(function(p){return !p.err&&!p.done});
+ var course=$("#uCourse").value.trim().replace(/\s+/g," ");
+ if(!todo.length){err.textContent=picked.length?"Remove the files with problems, or choose others.":"Choose at least one file.";return}
+ for(var i=0;i<todo.length;i++){var t=todo[i].title.trim();if(t.length<3||t.length>120){err.textContent="Each title needs 3 to 120 characters.";return}}
+ if(course.length<2||course.length>80){err.textContent="Enter the course name.";return}
+ if(!$("#uOk").checked){err.textContent="Please tick the box to confirm.";return}
+ err.textContent="";busy=true;$("#upGo").disabled=true;$("#upGo").textContent="Uploading…";
+ var meta={course:course,year:+$("#uYear").value,kind:$("#uKind").value,uploader:($("#uName").value.trim().slice(0,40))||"Anonymous"};
+ LS.set("name",$("#uName").value.trim());LS.set("lastCourse",course);LS.set("lastYear",$("#uYear").value);LS.set("lastKind",meta.kind);
+ var ok=0,bad=0,chain=Promise.resolve();
+ todo.forEach(function(p){chain=chain.then(function(){
+  p.status="Uploading…";renderPicked();
+  return api.upload(p.file,{title:p.title.trim(),course:meta.course,year:meta.year,kind:meta.kind,uploader:meta.uploader}).then(function(row){S.items.unshift(row);p.done=true;p.status="Uploaded";ok++}).catch(function(er){p.status="Failed: "+friendly(er);bad++})})});
+ chain.then(function(){
+  busy=false;$("#upGo").disabled=false;$("#upGo").textContent="Upload";
+  picked=picked.filter(function(p){return !p.done});
+  S.limit=CONFIG.PAGE_SIZE;render();
+  if(!bad){$("#upDlg").close();picked=[];toast(ok===1?"Uploaded. Thank you!":ok+" files uploaded. Thank you!")}
+  else{renderPicked();err.textContent=ok?ok+" uploaded. Fix or retry the others.":"Upload failed. Read the exact reason shown under each file. If it mentions permissions, bucket or RLS, apply the Supabase setup SQL."}})});
+
+/* ---------- admin ---------- */
+function renderAdmin(){
+ var b=$("#adBody");
+ if(!S.admin){
+  b.innerHTML='<div class="hd"><h2 id="adT">Admin sign in</h2><button class="btn icon" type="button" data-close aria-label="Close">'+icon("x")+'</button></div><p>For authorised site administrators. Sign-in is verified securely by Supabase.</p><form id="adForm" class="adm"><div class="f"><label for="adE">Email</label><input id="adE" type="email" value="khamamark20@gmail.com" autocomplete="username" required></div><div class="f"><label for="adP">Password</label><input id="adP" type="password" autocomplete="current-password" required></div><div class="err" id="adErr" role="alert"></div><button class="btn primary" type="submit">Sign in</button></form>';
+  return}
+ var flagged=S.items.filter(function(m){return m.hidden||m.report_count>0});
+ var totalDownloads=S.items.reduce(function(n,m){return n+(Number(m.downloads)||0)},0);
+ var recentUploads=S.items.filter(function(m){return Date.now()-new Date(m.created_at).getTime()<7*86400000}).length;
+ b.innerHTML='<div class="hd"><h2 id="adT">Admin dashboard</h2><button class="btn icon" type="button" data-close aria-label="Close">'+icon("x")+'</button></div><p>Overview of the study library and reported materials.</p><div class="metrics"><div class="metric"><b>'+S.items.length+'</b><span>Total materials</span></div><div class="metric"><b>'+flagged.length+'</b><span>Reported / hidden</span></div><div class="metric"><b>'+totalDownloads+'</b><span>Total downloads</span></div><div class="metric"><b>'+recentUploads+'</b><span>Uploaded in 7 days</span></div></div><p>Files hide automatically after '+CONFIG.REPORT_HIDE_AT+' reports. Restore them if they are fine, or delete them. You can also delete any file from the main list while signed in.</p><div class="adm" id="adList">'+(flagged.length?flagged.map(function(m){return'<div class="card" data-id="'+esc(m.id)+'"><div class="body"><h3>'+esc(m.title)+'</h3><p class="sub">'+esc(m.course)+' · Year '+esc(m.year)+' · '+esc(m.kind)+' · by '+esc(m.uploader)+'</p><p class="flag">'+esc(m.report_count)+' report(s)'+(m.hidden?" · hidden":"")+'</p></div><div class="acts"><a class="btn sm" href="'+esc(api.urlFor(m,false))+'" target="_blank" rel="noopener">'+icon("eye")+'Open</a><button class="btn sm" type="button" data-ad="restore">'+icon("undo")+'Restore</button><button class="btn danger sm" type="button" data-ad="del">'+icon("trash")+'Delete</button></div></div>'}).join(""):'<div class="empty"><b>All clear</b>No reported files right now.</div>')+'</div><button class="btn" id="adOut" type="button">Sign out</button>'}
+$("#openAdmin").addEventListener("click",function(){renderAdmin();$("#adDlg").showModal()});
+$("#adBody").addEventListener("submit",function(e){
+ if(e.target.id!=="adForm")return;e.preventDefault();
+ var er=$("#adErr");er.textContent="";
+ api.signIn($("#adE").value.trim(),$("#adP").value).then(function(ok){
+  if(!ok){er.textContent="This account is not an admin.";return api.signOut()}
+  S.admin=true;toast("Signed in as admin");renderAdmin();return refresh()
+ }).catch(function(x){er.textContent=friendly(x)})});
+$("#adBody").addEventListener("click",function(e){
+ if(e.target.closest("#adOut")){api.signOut().then(function(){S.admin=false;$("#adDlg").close();toast("Signed out");return refresh()});return}
+ var b=e.target.closest("[data-ad]");if(!b)return;
+ var id=b.closest(".card").dataset.id,m=S.items.filter(function(x){return x.id===id})[0];if(!m)return;
+ if(b.dataset.ad==="restore"){api.restore(m).then(function(){m.hidden=false;m.report_count=0;toast("Restored");renderAdmin();render()}).catch(function(x){toast(friendly(x))})}
+ else if(b.dataset.armed){doRemove(m)}
+ else{b.dataset.armed="1";b.lastChild.textContent="Tap again to confirm";setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.lastChild.textContent="Delete"}},3500)}});
+
+/* ---------- dialogs ---------- */
+Array.prototype.forEach.call(document.querySelectorAll("dialog"),function(d){
+ d.addEventListener("click",function(e){if(e.target===d&&!busy)d.close();var c=e.target.closest("[data-close]");if(c&&!busy)d.close()})});
+Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(b){b.innerHTML=icon("x")});
+
+/* ---------- boot ---------- */
+function setup(){
+ document.title=CONFIG.APP_NAME;
+ $("#appName").textContent=CONFIG.APP_NAME;$("#school").textContent=CONFIG.SCHOOL;
+ $("#logo").innerHTML=icon("leaf");$("#searchIcon").innerHTML=icon("search");$("#clearSearch").hidden=true;
+ $("#openUpload").innerHTML=icon("upload")+"Upload";$("#dropIcon").innerHTML=icon("upload");
+ $("#maxMb").textContent=CONFIG.MAX_MB;
+ $("#files").setAttribute("accept",Object.keys(EXT_MIME).map(function(x){return"."+x}).join(","));
+ $("#uYear").innerHTML=CONFIG.YEARS.map(function(y){return'<option value="'+y+'">Year '+y+'</option>'}).join("");
+ $("#uKind").innerHTML=CONFIG.KINDS.map(function(k){return'<option>'+esc(k)+'</option>'}).join("");
+ $("#footNote").textContent=CONFIG.APP_NAME+" is run by students for students.";
+ render()}
+
+function boot(){
+ setup();
+ var real=CONFIG.SUPABASE_URL&&CONFIG.SUPABASE_ANON_KEY;
+ var ready=real?loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2").then(function(){
+   api=makeSupabaseApi(window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY))}):Promise.resolve().then(function(){api=makeDemoApi()});
+ ready.then(function(){
+  if(api.demo)$("#banner").innerHTML='<div class="banner"><b>Demo mode.</b> This is a preview with sample files. Follow AGRIStudy-SETUP.md to connect your own storage and go live.</div>';
+  return api.isAdmin()}).then(function(a){S.admin=a;return refresh()})
+ .catch(function(e){S.loading=false;S.error=friendly(e);render()})}
+boot();
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./sw.js").catch(function(err){console.warn("PWA offline shell registration failed:",err)});
+ });
+}
+})();
+</script>
+</body>
+</html>
